@@ -47,6 +47,9 @@ void startStorage() {
   msc.onWrite(onWrite);
   msc.isWritable(true);
   present();
+  USB.usbClass(0);  // annoncée comme une clé ordinaire, pas un appareil multifonction
+  USB.usbSubClass(0);
+  USB.usbProtocol(0);
   USB.begin();
   // Laisse l'appareil branché reconnaître la clé avant de lancer le reste (5 s max : simple chargeur).
   for (uint32_t t = millis(); !USB && millis() - t < 5000;) delay(10);
